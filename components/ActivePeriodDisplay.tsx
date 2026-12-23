@@ -49,27 +49,30 @@ const ActivePeriodDisplay: React.FC<ActivePeriodDisplayProps> = ({ activePeriod,
 
 
     return (
-        <div className="bg-white/70 backdrop-blur-sm rounded-xl shadow-lg p-6 mb-8 text-gray-800">
-            <h2 className="text-xl font-bold mb-4 text-center">Live Status</h2>
+        <section className={`live-status${activePeriod ? ' live-status--active' : ''}`} aria-labelledby="live-status-heading">
+            <div className="live-status__header">
+                {activePeriod && <span className="live-status__dot" aria-hidden="true" />}
+                <h2 id="live-status-heading" className="live-status__heading">Live Status</h2>
+            </div>
             {activePeriod && progressData ? (
-                <div>
-                    <div className="text-center">
-                        <p className="text-sm font-medium text-indigo-600">CURRENTLY ACTIVE</p>
-                        <h3 className="text-3xl font-bold tracking-tight">{activePeriod.name}</h3>
-                        <p className="text-sm text-gray-500">
-                            {formatTime(activePeriod.startTime)} - {formatTime(activePeriod.endTime)}
+                <div className="live-status__active">
+                    <div>
+                        <p className="live-status__label">Currently Active</p>
+                        <h3 className="live-status__name">{activePeriod.name}</h3>
+                        <p className="live-status__time">
+                            {formatTime(activePeriod.startTime)} – {formatTime(activePeriod.endTime)}
                         </p>
                     </div>
-                    <div className="mt-4">
-                        <div className="flex justify-between text-sm font-medium text-gray-600 mb-1">
+                    <div className="live-status__progress">
+                        <div className="live-status__progress-meta">
                             <span>Progress</span>
                             <span>
                                 {progressData.remainingMinutes}m {progressData.remainingSeconds.toString().padStart(2, '0')}s remaining
                             </span>
                         </div>
-                        <div className="w-full bg-gray-200 rounded-full h-4 overflow-hidden">
-                            <div 
-                                className="bg-indigo-600 h-4 rounded-full transition-all duration-500 ease-linear" 
+                        <div className="live-status__track">
+                            <div
+                                className="live-status__bar"
                                 style={{ width: `${progressData.progress}%` }}
                                 role="progressbar"
                                 aria-valuenow={progressData.progress}
@@ -80,31 +83,31 @@ const ActivePeriodDisplay: React.FC<ActivePeriodDisplayProps> = ({ activePeriod,
                         </div>
                     </div>
                     {activePeriod.agenda && (
-                        <div className="mt-4 pt-4 border-t border-gray-200">
-                            <h4 className="text-md font-semibold text-gray-800 text-center mb-2">Today's Agenda</h4>
-                            <p className="text-sm text-gray-600 whitespace-pre-wrap bg-gray-50 p-3 rounded-md">{activePeriod.agenda}</p>
+                        <div className="live-status__agenda">
+                            <h4 className="live-status__agenda-title">Today's Agenda</h4>
+                            <p className="live-status__agenda-text">{activePeriod.agenda}</p>
                         </div>
                     )}
-                     {nextPeriod && (
-                        <p className="text-center text-sm text-gray-500 mt-4">
+                    {nextPeriod && (
+                        <p className="live-status__next">
                             <strong>Up next:</strong> {nextPeriod.name} at {formatTime(nextPeriod.startTime)}
                         </p>
                     )}
                 </div>
             ) : nextPeriod ? (
-                <div className="text-center">
-                    <p className="text-lg">No active period right now.</p>
-                     <p className="text-gray-600 mt-1">
+                <div className="live-status__empty">
+                    <p className="live-status__empty-title">No active period right now.</p>
+                    <p className="live-status__empty-text">
                         <strong>Up next:</strong> {nextPeriod.name} at {formatTime(nextPeriod.startTime)}
                     </p>
                 </div>
             ) : (
-                 <div className="text-center">
-                    <p className="text-lg">No active or upcoming periods.</p>
-                    <p className="text-gray-600 mt-1">The school day may be over.</p>
+                <div className="live-status__empty">
+                    <p className="live-status__empty-title">No active or upcoming periods.</p>
+                    <p className="live-status__empty-text">The school day may be over.</p>
                 </div>
             )}
-        </div>
+        </section>
     );
 };
 
