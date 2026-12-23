@@ -10,7 +10,7 @@ interface ScheduleFormProps {
 }
 
 const PlusIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+    <svg xmlns="http://www.w3.org/2000/svg" className="icon icon--sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
         <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
     </svg>
 );
@@ -68,68 +68,68 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({ onAddPeriod, onUpdatePeriod
   };
 
   return (
-    <div className={`bg-white/70 backdrop-blur-sm rounded-xl shadow-lg p-6 md:p-8 transition-opacity ${disabled ? 'opacity-50 pointer-events-none' : ''}`}>
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">{editingPeriod ? 'Edit Period' : 'Add a New Period'}</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label htmlFor="period-name" className="block text-sm font-medium text-gray-700 mb-1">Period Name</label>
+    <section className={`panel schedule-form${disabled ? ' schedule-form--disabled' : ''}`} aria-labelledby="period-form-heading">
+      <h2 id="period-form-heading" className="panel__title">{editingPeriod ? 'Edit Period' : 'Add a New Period'}</h2>
+      <form onSubmit={handleSubmit} className="schedule-form__fields">
+        <div className="field">
+          <label htmlFor="period-name" className="field__label">Period Name</label>
           <input
             id="period-name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., Math, Science, Lunch"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow"
+            className="input"
             disabled={disabled}
           />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label htmlFor="start-time" className="block text-sm font-medium text-gray-700 mb-1">Start Time</label>
+        <div className="schedule-form__row">
+          <div className="field">
+            <label htmlFor="start-time" className="field__label">Start Time</label>
             <input
               id="start-time"
               type="time"
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow"
+              className="input"
               disabled={disabled}
             />
           </div>
-          <div>
-            <label htmlFor="end-time" className="block text-sm font-medium text-gray-700 mb-1">End Time</label>
+          <div className="field">
+            <label htmlFor="end-time" className="field__label">End Time</label>
             <input
               id="end-time"
               type="time"
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow"
+              className="input"
               disabled={disabled}
             />
           </div>
         </div>
 
-        <div>
-            <label htmlFor="agenda" className="block text-sm font-medium text-gray-700 mb-1">Agenda (Optional)</label>
+        <div className="field">
+            <label htmlFor="agenda" className="field__label">Agenda (Optional)</label>
             <textarea
                 id="agenda"
                 value={agenda}
                 onChange={(e) => setAgenda(e.target.value)}
                 placeholder="e.g., Chapter 5 review, Quiz, Group project work"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-shadow"
+                className="input"
                 rows={3}
                 disabled={disabled}
             />
         </div>
 
-        {error && <p className="text-sm text-red-600 bg-red-100 p-2 rounded-md">{error}</p>}
-        
-        <div className="flex space-x-4 mt-4">
+        {error && <p className="schedule-form__error" role="alert">{error}</p>}
+
+        <div className="schedule-form__actions">
             {editingPeriod && (
                 <button
                     type="button"
                     onClick={onCancelEdit}
                     disabled={disabled}
-                    className="w-full flex items-center justify-center bg-gray-300 text-gray-800 font-bold py-3 px-4 rounded-lg hover:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-transform transform hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+                    className="button button--neutral"
                 >
                     Cancel
                 </button>
@@ -137,14 +137,14 @@ const ScheduleForm: React.FC<ScheduleFormProps> = ({ onAddPeriod, onUpdatePeriod
             <button
               type="submit"
               disabled={disabled}
-              className="w-full flex items-center justify-center bg-indigo-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-transform transform hover:scale-105 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none"
+              className="button button--primary"
             >
               <PlusIcon />
               {editingPeriod ? 'Save Changes' : 'Add Period'}
             </button>
         </div>
       </form>
-    </div>
+    </section>
   );
 };
 
